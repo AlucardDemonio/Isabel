@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Isabel 🖤</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:radial-gradient(circle at center, #1a1a1a, #000000);
+font-family:'Segoe UI',cursive;
+overflow:hidden;
+color:#f5f5f5;
+}
+
+#inicio{
+text-align:center;
+transition:opacity 1s ease;
+}
+
+.btn{
+padding:15px 25px;
+background:#222;
+color:#fff;
+border:none;
+border-radius:25px;
+font-size:18px;
+cursor:pointer;
+box-shadow:0 0 15px rgba(255,255,255,0.2);
+}
+
+.mensaje{
+display:none;
+background:rgba(255,255,255,0.05);
+padding:25px;
+border-radius:20px;
+margin-top:20px;
+max-width:320px;
+backdrop-filter:blur(10px);
+animation:fade 1.5s ease;
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+#final{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scaleY(0);
+transform-origin:top;
+background:rgba(0,0,0,0.85);
+padding:25px;
+border-radius:20px;
+width:85%;
+max-width:340px;
+box-shadow:0 20px 50px rgba(0,0,0,0.9);
+text-align:center;
+opacity:0;
+display:none;
+}
+
+@keyframes abrir{
+0%{transform:translate(-50%,-50%) scaleY(0);opacity:0;}
+100%{transform:translate(-50%,-50%) scaleY(1);opacity:1;}
+}
+
+.typing{
+white-space:pre-line;
+border-right:2px solid #aaa;
+animation:blink 0.7s infinite;
+}
+
+@keyframes blink{
+50%{border-color:transparent}
+}
+
+.estrella{
+position:absolute;
+font-size:18px;
+animation:flotar linear infinite;
+}
+
+@keyframes flotar{
+0%{transform:translateY(100vh)}
+100%{transform:translateY(-10vh)}
+}
+</style>
+</head>
+
+<body>
+
+<div id="inicio">
+
+<div style="font-size:20px; margin-bottom:15px;">
+No es la gran cosa… 🖤
+</div>
+
+<button class="btn" onclick="iniciar()">Abrir detalle</button>
+
+<div id="msg1" class="mensaje">
+Algunas historias no se olvidan…<br><br>
+solo cambian de forma 🌊
+</div>
+
+<div id="msg2" class="mensaje">
+Entre momentos, risas<br>
+y uno que otro caos digno de caricatura 🍩
+</div>
+
+<div id="msg3" class="mensaje">
+A veces no se trata de cuánto dura algo…<br><br>
+sino de lo que deja ✨
+</div>
+
+</div>
+
+<div id="final" class="typing"></div>
+
+<audio id="music" src="musica.mp3"></audio>
+
+<script>
+
+const texto = `
+✨ Feliz cumpleaños ✨
+
+No es la gran cosa…
+pero hay momentos que merecen quedarse
+aunque el tiempo siga avanzando
+
+Hay personas que no pasan desapercibidas
+
+Personas que dejan marca,
+que transforman,
+que hacen que todo tenga un poco más de sentido
+
+Y tú eres una de ellas
+
+Sigue avanzando,
+incluso cuando el camino se vea incierto
+
+Sigue creciendo,
+aunque todo a tu alrededor cambie
+
+Porque hay algo en ti
+que no necesita explicación
+
+Que simplemente es fuerte,
+auténtico
+y real 🖤
+
+Que la vida te encuentre en buenos momentos,
+en nuevas historias,
+y en todo aquello que te haga sentir viva
+
+Feliz cumpleaños, Isabel 🎀
+`;
+
+function escribir(el, txt){
+let i=0;
+function t(){
+if(i<txt.length){
+el.innerHTML += txt.charAt(i);
+i++;
+setTimeout(t,35);
+}
+}
+t();
+}
+
+function iniciar(){
+
+let music = document.getElementById("music");
+music.volume = 0.6;
+music.play().catch(()=>{});
+
+/* tiempos ajustados a intro de la canción */
+
+setTimeout(()=>{
+document.getElementById("msg1").style.display="block";
+},2000);
+
+setTimeout(()=>{
+document.getElementById("msg2").style.display="block";
+},7000);
+
+setTimeout(()=>{
+document.getElementById("msg3").style.display="block";
+},11000);
+
+setTimeout(()=>{
+mostrarFinal();
+},19000);
+
+}
+
+function mostrarFinal(){
+
+let inicio=document.getElementById("inicio");
+inicio.style.opacity="0";
+inicio.style.pointerEvents="none";
+
+let carta=document.getElementById("final");
+carta.style.display="block";
+
+carta.style.animation="none";
+carta.offsetHeight;
+carta.style.animation="abrir 2s forwards";
+
+carta.innerHTML="";
+escribir(carta,texto);
+}
+
+/* partículas */
+for(let i=0;i<45;i++){
+let e=document.createElement("div");
+e.className="estrella";
+e.innerText=["✨","🖤","🌌"][Math.floor(Math.random()*3)];
+e.style.left=Math.random()*100+"vw";
+e.style.animationDuration=(6+Math.random()*6)+"s";
+document.body.appendChild(e);
+}
+
+/* pausa música */
+document.addEventListener("visibilitychange", ()=>{
+let m=document.getElementById("music");
+if(document.hidden){m.pause();}
+});
+
+</script>
+
+</body>
+</html>
